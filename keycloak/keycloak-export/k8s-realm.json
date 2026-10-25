@@ -79,6 +79,14 @@
       "clientRole" : false,
       "containerId" : "a46f9061-2d68-4567-b1ee-bd6ad72ce29d",
       "attributes" : { }
+    }, {
+      "id" : "e7d51ee7-50a3-462c-b287-b54866f744d5",
+      "name" : "platform_admin",
+      "description" : "Administrador da plataforma Corta! (independente de empresas)",
+      "composite" : false,
+      "clientRole" : false,
+      "containerId" : "a46f9061-2d68-4567-b1ee-bd6ad72ce29d",
+      "attributes" : { }
     } ],
     "client" : {
       "realm-management" : [ {
@@ -1059,6 +1067,80 @@
       }
     } ],
     "defaultClientScopes" : [ "web-origins", "acr", "profile", "roles", "basic", "email" ],
+    "optionalClientScopes" : [ "address", "phone", "offline_access", "organization", "microprofile-jwt" ]
+  }, {
+    "id" : "f92e1bb1-cd6a-4f61-8277-7f30eaae4f88",
+    "clientId" : "saas-api",
+    "name" : "Corta! API",
+    "surrogateAuthRequired" : false,
+    "enabled" : true,
+    "alwaysDisplayInConsole" : false,
+    "clientAuthenticatorType" : "client-secret",
+    "redirectUris" : [ ],
+    "webOrigins" : [ ],
+    "notBefore" : 0,
+    "bearerOnly" : true,
+    "consentRequired" : false,
+    "standardFlowEnabled" : true,
+    "implicitFlowEnabled" : false,
+    "directAccessGrantsEnabled" : false,
+    "serviceAccountsEnabled" : false,
+    "publicClient" : false,
+    "frontchannelLogout" : false,
+    "protocol" : "openid-connect",
+    "attributes" : {
+      "realm_client" : "false",
+      "client.secret.creation.time" : "1792946034"
+    },
+    "authenticationFlowBindingOverrides" : { },
+    "fullScopeAllowed" : true,
+    "nodeReRegistrationTimeout" : -1,
+    "defaultClientScopes" : [ "flagr-audience", "web-origins", "acr", "profile", "roles", "code-brain-audience", "basic", "email" ],
+    "optionalClientScopes" : [ "address", "phone", "offline_access", "organization", "microprofile-jwt" ]
+  }, {
+    "id" : "1bd4809c-834e-416b-852e-9a5bd9740c27",
+    "clientId" : "saas-web",
+    "name" : "Corta! Web",
+    "rootUrl" : "https://blogdoft.dev/corta/",
+    "surrogateAuthRequired" : false,
+    "enabled" : true,
+    "alwaysDisplayInConsole" : false,
+    "clientAuthenticatorType" : "client-secret",
+    "redirectUris" : [ "https://blogdoft.dev/corta/*" ],
+    "webOrigins" : [ "https://blogdoft.dev" ],
+    "notBefore" : 0,
+    "bearerOnly" : false,
+    "consentRequired" : false,
+    "standardFlowEnabled" : true,
+    "implicitFlowEnabled" : false,
+    "directAccessGrantsEnabled" : false,
+    "serviceAccountsEnabled" : false,
+    "publicClient" : true,
+    "frontchannelLogout" : false,
+    "protocol" : "openid-connect",
+    "attributes" : {
+      "realm_client" : "false",
+      "login_theme" : "corta",
+      "post.logout.redirect.uris" : "https://blogdoft.dev/corta/*",
+      "pkce.code.challenge.method" : "S256"
+    },
+    "authenticationFlowBindingOverrides" : { },
+    "fullScopeAllowed" : true,
+    "nodeReRegistrationTimeout" : -1,
+    "protocolMappers" : [ {
+      "id" : "70b22662-e780-4516-acc2-49221cbacd36",
+      "name" : "saas-api-audience",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-audience-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "included.client.audience" : "saas-api",
+        "id.token.claim" : "false",
+        "access.token.claim" : "true",
+        "userinfo.token.claim" : "false"
+      }
+    } ],
+    "defaultClientScopes" : [ "flagr-audience", "web-origins", "acr", "profile", "roles", "code-brain-audience", "basic", "email" ],
     "optionalClientScopes" : [ "address", "phone", "offline_access", "organization", "microprofile-jwt" ]
   } ],
   "clientScopes" : [ {
