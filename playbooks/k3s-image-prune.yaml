@@ -1,0 +1,64 @@
+---
+# Playbook: ensure a recurring cleanup of unused images in the k3s containerd.
+# Idempotent: safe to re-run; only touches state that actually differs.
+#
+# Usage:
+#   ansible-playbook -i inventory.yaml playbooks/k3s-image-prune.yaml
+
+- name: Ensure k3s unused image cleanup cron job
+  hosts: all
+  become: yes
+  gather_facts: no
+
+  vars:
+    k3s_prune_script_path: /usr/local/sbin/k3s-image-prune.sh
+    k3s_prune_log_path: /var/log/k3s-image-prune.log
+    k3s_prune_cron_hour: "*/12"
+    k3s_prune_cron_minute: "0"
+
+  tasks:
+    - name: Deploy k3s-image-prune.sh
+      ansible.builtin.copy:
+        dest: "{{ k3s_prune_script_path }}"
+        owner: root
+        group: root
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          set -eu
+          LOG={{ k3s_prune_log_path }}
+          {
+            echo "=== $(date -Is) ==="
+            /usr/local/bin/k3s crictl rmi --prune
+          } >> "$LOG" 2>&1
+      notify: validate k3s-image-prune script
+
+    - name: Install cron job
+      ansible.builtin.cron:
+        name: "k3s unused image cleanup"
+        cron_file: k3s-image-prune
+        user: root
+        minute: "{{ k3s_prune_cron_minute }}"
+        hour: "{{ k3s_prune_cron_hour }}"
+        job: "{{ k3s_prune_script_path }}"
+        state: present
+
+    - name: Ensure log rotation for k3s-image-prune.log
+      ansible.builtin.copy:
+        dest: /etc/logrotate.d/k3s-image-prune
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          {{ k3s_prune_log_path }} {
+            weekly
+            rotate 4
+            compress
+            missingok
+            notifempty
+          }
+
+  handlers:
+    - name: validate k3s-image-prune script
+      ansible.builtin.command: sh -n {{ k3s_prune_script_path }}
+      changed_when: false

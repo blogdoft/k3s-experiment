@@ -88,6 +88,11 @@ cd openbao && POD_NAME=openbao-0 ./init.sh   # initialize and unseal OpenBao
 cd rancher && ./install.sh      # wait for Rancher, pin to morgul node
 ```
 
+**Schedule cleanup of unused k3s (containerd) images** every 12 hours (script + `/etc/cron.d` + logrotate, same pattern as `playbooks/docker-prune.yaml`):
+```bash
+ansible-playbook playbooks/k3s-image-prune.yaml -i inventory.yaml
+```
+
 **Trust the self-signed CA on cluster nodes** (Docker + containerd, needed before pushing to the Forgejo registry):
 ```bash
 ansible-playbook playbooks/trust-ca-root.yaml -i inventory.yaml
