@@ -10,6 +10,7 @@ RUN apk add --no-cache \
     docker-cli \
     containerd \
     nodejs \
+    icu-data-full \
     npm \
     kubectl
 
