@@ -8,7 +8,7 @@ metadata:
   name: forgejo-runner-cleanup
   namespace: forgejo
 spec:
-  schedule: "*/15 * * * *"
+  schedule: "0 * * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 3
