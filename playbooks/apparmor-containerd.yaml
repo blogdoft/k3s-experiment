@@ -5,7 +5,7 @@
 # Sintoma: os containers ficam com o rótulo "cri-containerd.apparmor.d//&unconfined" e o AppArmor nega
 # sinais entre processos do mesmo container. Aplicações .NET caem com exit 139, sem mensagem no log, e o
 # createdump não consegue gerar o dump.
-# Correção upstream: containerd/containerd#14487 (containerd 2.4.3). Acompanhar: k3s-io/k3s#15079.
+# Correção upstream: containerd/containerd#14487 (containerd 2.3.8 e 2.4.3). Acompanhar: k3s-io/k3s#15079.
 #
 # O template é o perfil do containerd v2.3.4-k3s1.36 mais as duas regras "//&unconfined".
 # Nós sem o empilhamento são ignorados. Idempotente.
