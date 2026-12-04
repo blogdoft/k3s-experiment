@@ -1,0 +1,63 @@
+---
+# Corrige o perfil AppArmor padrão do containerd em nós cujo kernel empilha perfis
+# (kernel.apparmor_restrict_unprivileged_unconfined=1, padrão do Ubuntu recente).
+#
+# Sintoma: os containers ficam com o rótulo "cri-containerd.apparmor.d//&unconfined" e o AppArmor nega
+# sinais entre processos do mesmo container. Aplicações .NET caem com exit 139, sem mensagem no log, e o
+# createdump não consegue gerar o dump.
+# Correção upstream: containerd/containerd#14487 (containerd 2.3.8 e 2.4.3). Acompanhar: k3s-io/k3s#15079.
+#
+# O template é o perfil do containerd v2.3.4-k3s1.36 mais as duas regras "//&unconfined".
+# Nós sem o empilhamento são ignorados. Idempotente.
+#
+# REMOVER quando o k3s trouxer o containerd corrigido: este arquivo tem prioridade sobre o perfil gerado
+# pelo containerd e esconderia regras novas. Apague /etc/apparmor.d/cri-containerd.apparmor.d e reinicie o nó.
+#
+# Uso:
+#   ansible-playbook playbooks/apparmor-containerd.yaml -i inventory.yaml
+
+- name: AppArmor do containerd (sinais dentro do container)
+  hosts: controller
+  become: true
+  gather_facts: false
+
+  vars:
+    apparmor_profile_path: /etc/apparmor.d/cri-containerd.apparmor.d
+
+  tasks:
+    - name: Verificar se o kernel empilha perfis
+      ansible.builtin.command: cat /proc/sys/kernel/apparmor_restrict_unprivileged_unconfined
+      register: apparmor_restrict
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Ignorar o nó que não é afetado
+      ansible.builtin.meta: end_host
+      when: apparmor_restrict.stdout != "1"
+
+    - name: Verificar suporte à ABI 3.0
+      ansible.builtin.stat:
+        path: /etc/apparmor.d/abi/3.0
+      register: apparmor_abi
+
+    - name: Localizar o rootlesskit (o containerd o inclui no perfil quando existe)
+      ansible.builtin.shell: command -v rootlesskit || true
+      register: rootlesskit_path
+      changed_when: false
+      check_mode: false
+
+    - name: Instalar o perfil corrigido
+      ansible.builtin.template:
+        src: templates/cri-containerd.apparmor.d.j2
+        dest: "{{ apparmor_profile_path }}"
+        owner: root
+        group: root
+        mode: "0644"
+        validate: apparmor_parser -Q -K %s
+      notify: Recarregar perfil
+
+  handlers:
+    - name: Recarregar perfil
+      ansible.builtin.command: apparmor_parser -r {{ apparmor_profile_path }}
+      changed_when: true
