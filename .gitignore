@@ -1,4 +1,8 @@
 .env
+.env.*
+.env-*
+!.env.template
+.DS_Store
 **/*.crt
 **/*.key
 **/*.pem
