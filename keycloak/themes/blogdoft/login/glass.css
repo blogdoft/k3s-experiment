@@ -1,11 +1,11 @@
 /* Tema de login "blogdoft" - glassmorphism (base: glassmorphism/style.css).
-   Sobre keycloak.v2 (PatternFly 5). Ao mudar o CSS, incremente o sufixo (glass-v1 -> glass-v2) em theme.properties e no StatefulSet: o Keycloak serve /resources com max-age alto e o navegador so rebusca se a URL mudar. */
+   Sobre keycloak.v2 (PatternFly 5). Ao mudar o CSS, incremente o sufixo (glass-v2 -> glass-v3) em theme.properties e no StatefulSet: o Keycloak serve /resources com max-age alto e o navegador so rebusca se a URL mudar. */
 *,*::before,*::after{box-sizing:border-box}
-html{background:#6c58b0;min-height:100%}
-body.glass-page{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative}
+html{background:#282252;min-height:100%}
+body.glass-page{background:linear-gradient(135deg,#282252 0%,#3b3190 55%,#5045c8 100%);color:#fff;font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative}
 body.glass-page::before,body.glass-page::after{content:"";border-radius:50%;filter:blur(70px);pointer-events:none;position:fixed;z-index:0}
-body.glass-page::before{background:rgba(6,182,212,.35);height:320px;left:-80px;top:-60px;width:320px}
-body.glass-page::after{background:rgba(99,102,241,.4);bottom:-100px;height:380px;right:-100px;width:380px}
+body.glass-page::before{background:rgba(157,147,243,.38);height:320px;left:-80px;top:-60px;width:320px}
+body.glass-page::after{background:rgba(80,69,200,.55);bottom:-100px;height:380px;right:-100px;width:380px}
 /* Estrutura PatternFly: .pf-v5-c-login > __container > (__header, __main) */
 .glass-page .pf-v5-c-login{background:none!important;display:flex;justify-content:center;min-height:100vh;min-height:100dvh;padding:20px;position:relative;z-index:1}
 .glass-page .pf-v5-c-login__container{display:flex;flex-direction:column;justify-content:center;gap:16px;margin:auto;max-width:420px;padding:0;width:100%}
@@ -18,7 +18,7 @@ body.glass-page::after{background:rgba(99,102,241,.4);bottom:-100px;height:380px
 .glass-page .pf-v5-c-login__main-footer{border:0;margin:0;padding:0}
 #kc-page-title{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.15);font-size:1.75rem;font-weight:700;line-height:1.25;margin:0;overflow-wrap:anywhere}
 #login-select-toggle{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;color:#fff;font:inherit;font-size:.875rem;padding:6px 28px 6px 12px}
-#login-select-toggle option{color:#1e1b4b}
+#login-select-toggle option{color:#282252}
 .glass-page .pf-v5-c-alert{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.3);border-radius:12px;box-shadow:none;color:#fff;margin:0 0 20px;padding:12px 14px}
 .glass-page .pf-v5-c-alert::before{display:none}
 .glass-page .pf-v5-c-alert__title,.glass-page .pf-v5-c-alert__icon{color:#fff!important;font-size:.875rem}
@@ -34,8 +34,8 @@ body.glass-page::after{background:rgba(99,102,241,.4);bottom:-100px;height:380px
 .glass-page .pf-v5-c-login__main span.pf-v5-c-form-control::before,.glass-page .pf-v5-c-login__main span.pf-v5-c-form-control::after{display:none!important}
 .glass-page .pf-v5-c-login__main .pf-v5-c-form-control>input,.glass-page .pf-v5-c-login__main input[type=text],.glass-page .pf-v5-c-login__main input[type=password],.glass-page .pf-v5-c-login__main input[type=email]{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:12px!important;caret-color:#fff;color:#fff!important;font:inherit;font-size:1rem;height:auto;margin:0;outline:none;padding:13px 16px!important;transition:all .3s cubic-bezier(.4,0,.2,1);width:100%}
 .glass-page .pf-v5-c-login__main input::placeholder{color:rgba(255,255,255,.5)}
-.glass-page .pf-v5-c-login__main .pf-v5-c-form-control>input:focus,.glass-page .pf-v5-c-login__main input[type=text]:focus,.glass-page .pf-v5-c-login__main input[type=password]:focus{background:rgba(255,255,255,.15)!important;border-color:#06b6d4!important;box-shadow:0 8px 25px rgba(6,182,212,.2)!important}
-.glass-page .pf-v5-c-login__main input:-webkit-autofill,.glass-page .pf-v5-c-login__main input:-webkit-autofill:hover,.glass-page .pf-v5-c-login__main input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #6b5bb5 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}
+.glass-page .pf-v5-c-login__main .pf-v5-c-form-control>input:focus,.glass-page .pf-v5-c-login__main input[type=text]:focus,.glass-page .pf-v5-c-login__main input[type=password]:focus{background:rgba(255,255,255,.15)!important;border-color:#9d93f3!important;box-shadow:0 8px 25px rgba(157,147,243,.25)!important}
+.glass-page .pf-v5-c-login__main input:-webkit-autofill,.glass-page .pf-v5-c-login__main input:-webkit-autofill:hover,.glass-page .pf-v5-c-login__main input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #3d3592 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}
 .glass-page .pf-v5-c-login__main .pf-v5-c-form-control.pf-m-error>input,.glass-page .pf-v5-c-login__main .pf-v5-c-form-control[class*="error"]>input{background:rgba(239,68,68,.12)!important;border-color:#fca5a5!important}
 .glass-page .pf-v5-c-login__main .pf-v5-c-form-control[readonly],.glass-page .pf-v5-c-login__main input[readonly]{opacity:.8}
 
@@ -54,15 +54,15 @@ body.glass-page::after{background:rgba(99,102,241,.4);bottom:-100px;height:380px
 .glass-page .pf-v5-c-login__main .pf-v5-c-form__helper-text .pf-m-error,.glass-page .pf-v5-c-login__main .pf-m-error .pf-v5-c-helper-text__item-text,.glass-page .pf-v5-c-login__main .pf-m-error{color:#fecaca}
 .glass-page .pf-v5-c-login__main .pf-v5-c-form__helper-text{margin-top:6px}
 .glass-page .pf-v5-c-login__main .pf-v5-c-check{align-items:center;display:flex;gap:8px}
-.glass-page .pf-v5-c-login__main .pf-v5-c-check__input{accent-color:#06b6d4;height:16px;margin:0;width:16px}
+.glass-page .pf-v5-c-login__main .pf-v5-c-check__input{accent-color:#9d93f3;height:16px;margin:0;width:16px}
 .glass-page .pf-v5-c-login__main .pf-v5-c-check__label{color:rgba(255,255,255,.9);font-size:.875rem}
-.glass-page .pf-v5-c-login__main a,.hint a{color:#67e8f9;font-weight:500;text-decoration:none;transition:color .3s}
+.glass-page .pf-v5-c-login__main a,.hint a{color:#c4b9ff;font-weight:500;text-decoration:none;transition:color .3s}
 .glass-page .pf-v5-c-login__main a:hover,.hint a:hover{color:#fff;text-decoration:underline}
 .glass-page .pf-v5-c-login__main a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 
 /* Botao primario */
-.glass-page .pf-v5-c-login__main button[type=submit],.glass-page .pf-v5-c-login__main input[type=submit],.glass-page .pf-v5-c-login__main a.pf-v5-c-button,.glass-page .pf-v5-c-login__main .pf-v5-c-button.pf-m-primary{background:linear-gradient(135deg,#6366f1 0%,#06b6d4 100%)!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 15px rgba(99,102,241,.4);color:#fff!important;cursor:pointer;display:block;font:inherit;font-size:1rem;font-weight:600;padding:14px 24px;text-align:center;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);width:100%}
-.glass-page .pf-v5-c-login__main button[type=submit]:hover,.glass-page .pf-v5-c-login__main input[type=submit]:hover,.glass-page .pf-v5-c-login__main .pf-v5-c-button.pf-m-primary:hover{box-shadow:0 8px 25px rgba(99,102,241,.6);transform:translateY(-2px);text-decoration:none}
+.glass-page .pf-v5-c-login__main button[type=submit],.glass-page .pf-v5-c-login__main input[type=submit],.glass-page .pf-v5-c-login__main a.pf-v5-c-button,.glass-page .pf-v5-c-login__main .pf-v5-c-button.pf-m-primary{background:linear-gradient(135deg,#5045c8 0%,#7666ee 100%)!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 15px rgba(80,69,200,.55);color:#fff!important;cursor:pointer;display:block;font:inherit;font-size:1rem;font-weight:600;padding:14px 24px;text-align:center;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);width:100%}
+.glass-page .pf-v5-c-login__main button[type=submit]:hover,.glass-page .pf-v5-c-login__main input[type=submit]:hover,.glass-page .pf-v5-c-login__main .pf-v5-c-button.pf-m-primary:hover{box-shadow:0 8px 25px rgba(118,102,238,.6);transform:translateY(-2px);text-decoration:none}
 .glass-page .pf-v5-c-login__main button[type=submit]:active{transform:translateY(0)}
 .glass-page .pf-v5-c-login__main button[type=submit]:disabled{cursor:wait;opacity:.7}
 .glass-page .pf-v5-c-login__main button[type=submit]:focus-visible,.glass-page .pf-v5-c-login__main .pf-v5-c-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -86,7 +86,7 @@ body.glass-page::after{background:rgba(99,102,241,.4);bottom:-100px;height:380px
 
 @media (max-width:480px){#kc-social-providers ul{grid-template-columns:1fr}.glass-page .pf-v5-c-login{padding:12px}.glass-page .pf-v5-c-login__main{border-radius:20px;padding:24px}#kc-page-title{font-size:1.5rem}#kc-social-providers li{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-page .pf-v5-c-login__main{background:rgba(60,40,120,.55)!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-page .pf-v5-c-login__main{background:rgba(40,34,82,.7)!important}}
 
 /* Ajustes de espacamento do PatternFly */
 .glass-page .pf-v5-c-form{gap:0}
@@ -114,3 +114,11 @@ html,body.glass-page{height:auto}
 .glass-page input[type=password]::-webkit-credentials-auto-fill-button,.glass-page input[type=password]::-webkit-textfield-decoration-container .reveal{display:none!important}
 /* Espaco entre botoes de acao consecutivos (ex.: Sign In / Passkey) */
 .glass-page .pf-v5-c-login__main .pf-v5-c-form__group+.pf-v5-c-form__group .pf-v5-c-button+.pf-v5-c-button,.glass-page #authenticateWebAuthnButton{margin-top:12px!important}
+
+/* Marca Alcari */
+.glass-page #kc-header-wrapper{display:flex;justify-content:center;font-size:0}
+.glass-page .brand-logo{display:block;height:auto;width:168px}
+.glass-page .brand-name{border:0;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px}
+.glass-page .pf-v5-c-login__header{margin-bottom:4px!important}
+.glass-page .pf-v5-c-login__main{border-color:rgba(196,185,255,.28)}
+.glass-page{--alcari-deep:#282252;--alcari-violet:#5045c8;--alcari-lilac:#9d93f3;--alcari-mist:#edeeff}
