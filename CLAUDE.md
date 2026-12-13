@@ -93,6 +93,11 @@ cd rancher && ./install.sh      # wait for Rancher, pin to morgul node
 ansible-playbook playbooks/k3s-image-prune.yaml -i inventory.yaml
 ```
 
+**Fix the containerd AppArmor profile** (temporary; no-op unless the kernel stacks AppArmor profiles, which `morgul` on Debian 13 does not today). Without it, signals inside containers are denied and .NET apps die with exit 139. See the playbook header for when to remove it:
+```bash
+ansible-playbook playbooks/apparmor-containerd.yaml -i inventory.yaml
+```
+
 **Trust the self-signed CA on cluster nodes** (Docker + containerd, needed before pushing to the Forgejo registry):
 ```bash
 ansible-playbook playbooks/trust-ca-root.yaml -i inventory.yaml

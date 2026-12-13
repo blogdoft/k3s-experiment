@@ -20,6 +20,8 @@ if [[ "$install_k3s" =~ ^([yY]|[yY][eE][sS])$ ]]; then
     cd ..    
     echo "Installing k3s..."
     ansible-playbook playbooks/install-controller.yaml -i  ./inventory.yaml
+    # Só age se o kernel empilhar perfis AppArmor (ver o cabeçalho do playbook).
+    ansible-playbook playbooks/apparmor-containerd.yaml -i ./inventory.yaml
     sleep 3
     scp sauron@morgul:/etc/rancher/k3s/k3s.yaml ~/.kube/config
     echo "Test cluster access"
