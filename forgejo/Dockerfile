@@ -1,4 +1,4 @@
-FROM data.forgejo.org/forgejo/runner:13
+FROM data.forgejo.org/forgejo/runner:13.3.0
 
 USER root
 

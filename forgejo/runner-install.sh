@@ -12,7 +12,7 @@ set +x
 
 REGISTRY="forgejo.home.arpa"
 IMAGE_NAME="forgejo-runner-custom"
-IMAGE_TAG="13"
+IMAGE_TAG="13.3.0"
 
 export REGISTRY_USERNAME=""
 

@@ -81,6 +81,7 @@ cd flagr && ./install.sh        # recreate flagr postgres-credentials secret
 cd flagr && ./postinstall.sh    # recreate oauth2-proxy secrets (queries Keycloak DB for client secret)
 cd forgejo && ./configure.sh    # recreate forgejo DB/user, apply configmap
 cd forgejo && ./runner-install.sh   # optionally build+push forgejo-runner image, (re)deploy Forgejo Actions runners
+cd forgejo && ./upgrade.sh [TAG]      # upgrade Forgejo server (+runners) keeping data: preflight, backup (pg_dump + /data tar + Longhorn snapshot), image bump via k3s-apps commit, verify; --rollback <dir> restores
 cd nvidia && ./install.sh       # label morgul and install the NVIDIA device plugin (Helm, GPU time-slicing x4) so pods can request nvidia.com/gpu
 cd immich && ./install.sh       # create immich DB/role if missing (never dropped), enable vchord, apply immich-secrets (DB_URL, REDIS_PASSWORD)
 cd open-webui && ./install.sh   # recreate open-webui DB/user, apply secrets
@@ -143,6 +144,10 @@ Most `<component>/install.sh` or `configure.sh` scripts follow the same shape: `
 2. Re-export the CA to `./home-arpa-ca.crt` (`kubectl -n cert-manager get secret home-arpa-ca -o jsonpath='{.data.tls\.crt}' | base64 -d`).
 3. Local machine trust (needs sudo, user runs it): copy it to `/etc/docker/certs.d/forgejo.home.arpa/ca.crt` and `/usr/local/share/ca-certificates/`, `update-ca-certificates`, restart Docker. Verify fingerprints match the cluster's.
 4. Rebuild and push the runner image, which bakes the CA in (`forgejo/Dockerfile`), and redeploy the runners: `cd forgejo && ./runner-install.sh` (interactive, needs the Forgejo password — the user runs it).
+
+### Upgrading Forgejo
+
+Use `forgejo/upgrade.sh`, never `forgejo/configure.sh` — the latter **drops the `forgejodb` database**. The server image is pinned in `blogdoft/k3s-apps` (`artifacts/platform/forgejo/manifests/apply.yaml`); ArgoCD `selfHeal` reverts anything changed directly in the cluster, so the script bumps it by commit. Forgejo schema migrations are one-way: rolling back means restoring the DB dump and the volume (`./upgrade.sh --rollback ../backups/forgejo-<stamp>`). The Longhorn backup target is not configured, so the Longhorn snapshot is local only; the `pg_dump` + `/data` tarball in `backups/` (gitignored) are the off-volume copies. Use `kubectl --context default` (the other context, `vps`, is a different cluster).
 
 ### Secret scanning (gitleaks)
 
